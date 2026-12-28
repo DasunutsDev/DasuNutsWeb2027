@@ -5,10 +5,11 @@ Single-page brand site for DasuNuts (Premium Sri Lankan Cashew), built on the
 foil logo, bronze mandala hero). Static no build step.
 
 ## Deploy (Cloudflare Pages)
-Every push to `main` goes live on https://dasunuts.com. No build command, output folder `.`.
-`_headers` and `_redirects` are read by Cloudflare.
+GitHub is not connected to Cloudflare, so a push does not change the live site. To go live, zip these files
+(files at the top of the zip) and upload the zip in Cloudflare Pages, project `dasunutsweb`, Production.
+`_headers` and `_redirects` are read by Cloudflare. `404.html` shows for any wrong address.
 
-Fonts (Space Grotesk, JetBrains Mono) load from Google Fonts.
+Fonts (Space Grotesk, JetBrains Mono) are in `assets/fonts/`.
 
 The share picture and page address in the head point to https://dasunuts.com/.
 Change them there if the site lives at another address.

@@ -16,3 +16,6 @@ Stand-in photos (Unsplash and Pexels licences), to be replaced with our own
   assets/photos/golden.webp  https://unsplash.com/photos/a-pile-of-cashews-sitting-on-top-of-a-table-Su__nb7MsEo
   assets/photos/dark.webp    https://www.pexels.com/photo/stack-of-cashew-nuts-18876240/
   assets/photos/pale.webp    https://unsplash.com/photos/cashew-nuts-FG29J5efMYQ
+
+Fonts: Space Grotesk and JetBrains Mono, SIL Open Font License 1.1
+https://openfontlicense.org
