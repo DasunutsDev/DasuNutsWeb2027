@@ -127,25 +127,33 @@ const lock=async(user,pass,content)=>{
 const say=(t,bad)=>{$('note').textContent=t;$('note').className='note'+(bad?' bad':'')};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 
-// inside: a bar on top and one page at a time (#tools, #labels)
-const unlock=async name=>{const v=await fetch(name).then(r=>{if(!r.ok)throw Error(name);return r.json()});return crypto.subtle.decrypt({name:'AES-GCM',iv:raw(v.iv)},await aes(raw(data.key),'decrypt'),raw(v.data))};
-let page='';
+// inside: a bar on top and one page at a time (#tools, #labels, #invoice)
+// vault.json holds only the key (data.key). The pages, artwork and saved invoices are locked with that key, so a new login never touches them.
+const box=async use=>aes(raw(data.key),use);
+const undo=async v=>crypto.subtle.decrypt({name:'AES-GCM',iv:raw(v.iv)},await box('decrypt'),raw(v.data));
+const unlock=async name=>undo(await fetch(name,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(name);return r.json()}));
+// saved work stays in this browser, locked with the same key
+const store={
+  async get(k){try{const t=localStorage.getItem('dasunuts-box-'+k);return t?JSON.parse(dec.decode(await undo(JSON.parse(t)))):null}catch{return null}},
+  async set(k,v){const iv=crypto.getRandomValues(new Uint8Array(12)),d=await crypto.subtle.encrypt({name:'AES-GCM',iv},await box('encrypt'),enc.encode(JSON.stringify(v)));localStorage.setItem('dasunuts-box-'+k,JSON.stringify({iv:b64(iv),data:b64(d)}))}};
+let page='',site;
 function show(focus=true){
-  if(!data)return;
-  let name=location.hash.slice(1)||'tools';while(!data.pages[name]&&name)name=name.includes('-')?name.slice(0,name.lastIndexOf('-')):'';
-  name||='tools';const p=data.pages[name];if(name===page){window.adminTool?.moved?.();return}page=name;delete window.adminTool;
-  const css=p.bag?data.template.css:p.css,js=p.bag?data.template.js.replace('/*bag*/',()=>JSON.stringify(p.bag)):p.js;      // label pages share one template
+  if(!site)return;
+  let name=location.hash.slice(1)||'tools';while(!site.pages[name]&&name)name=name.includes('-')?name.slice(0,name.lastIndexOf('-')):'';
+  name||='tools';const p=site.pages[name];if(name===page){window.adminTool?.moved?.();return}page=name;delete window.adminTool;
+  const css=(p.css??[]).map(n=>site.css[n]).join(''),js=(p.js??[]).map(n=>site.js[n]).join('').replace('/*data*/',()=>JSON.stringify(p.data??null));      // pages of one kind share their style and code
   $('page').innerHTML=(css?`<style>${css}</style>`:'')+p.html;document.title=p.title+' | DasuNuts Admin';scrollTo(0,0);
   if(focus)$('page').querySelector('h1')?.focus({preventScroll:true});
-  if(js){window.adminTool={root:$('page'),unlock};const e=document.createElement('script');e.textContent=js;$('page').append(e)}
+  if(js){window.adminTool={root:$('page'),unlock,store};const e=document.createElement('script');e.textContent=js;$('page').append(e)}
 }
 addEventListener('hashchange',()=>show());
-function enter(content){
-  data=content;seen=Date.now();page='';
-  $('inside').innerHTML=`<style>${content.css}</style>${content.bar}<div id="page"></div>`;$('login').hidden=true;$('inside').hidden=false;$('form').reset();show();
+async function enter(content){
+  data={v:3,key:content.key};try{site=await new Response(new Blob([await unlock('pages.json')]).stream().pipeThrough(new DecompressionStream('gzip'))).json()}catch(e){data=null;throw e}
+  seen=Date.now();page='';
+  $('inside').innerHTML=`<style>${site.look}</style>${site.bar}<div id="page"></div>`;$('login').hidden=true;$('inside').hidden=false;$('form').reset();show();
 }
 function leave(text=''){
-  keep.clear();data=null;page='';delete window.adminTool;$('inside').replaceChildren();$('inside').hidden=true;document.title='DasuNuts Admin';
+  keep.clear();data=site=null;page='';delete window.adminTool;$('inside').replaceChildren();$('inside').hidden=true;document.title='DasuNuts Admin';
   $('login').hidden=false;$('login').classList.remove('open','busy');$('go').disabled=false;$('go').textContent='Log in';say(text);$('user').focus({preventScroll:true});
 }
 $('form').addEventListener('submit',async e=>{
@@ -156,7 +164,7 @@ $('form').addEventListener('submit',async e=>{
     const v=await vault(),k=await derive(user,pass,raw(v.salt),v.rounds);
     let content;try{content=await open(k,v)}catch{throw Error('login')}
     misses=0;keep.set({k:b64(k),t:Date.now()});
-    $('login').classList.add('open');$('go').textContent='Unlocked';await sleep(matchMedia('(prefers-reduced-motion: reduce)').matches?0:900);enter(content);
+    $('login').classList.add('open');$('go').textContent='Unlocked';await sleep(matchMedia('(prefers-reduced-motion: reduce)').matches?0:900);await enter(content);
   }catch(err){
     $('login').classList.remove('busy','open');
     if(err.message==='login'){
@@ -203,7 +211,7 @@ const idle=()=>{if(data&&Date.now()-seen>IDLE)leave('You were logged out after 3
 setInterval(idle,15000);document.addEventListener('visibilitychange',idle);
 (async()=>{
   const s=keep.get();if(!s||Date.now()-s.t>IDLE){keep.clear();return}
-  try{enter(await open(raw(s.k),await vault()))}catch{keep.clear()}
+  try{await enter(await open(raw(s.k),await vault()))}catch{keep.clear()}
 })();
 }
 </script>
