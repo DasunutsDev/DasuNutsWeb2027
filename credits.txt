@@ -11,3 +11,8 @@ Badge smoke adapted from Noto Emoji by Google, Apache License 2.0
 https://github.com/googlefonts/noto-emoji
 https://www.apache.org/licenses/LICENSE-2.0
 Changes: smoke only, recoloured.
+
+Stand-in photos (Unsplash and Pexels licences), to be replaced with our own
+  assets/photos/golden.webp  https://unsplash.com/photos/a-pile-of-cashews-sitting-on-top-of-a-table-Su__nb7MsEo
+  assets/photos/dark.webp    https://www.pexels.com/photo/stack-of-cashew-nuts-18876240/
+  assets/photos/pale.webp    https://unsplash.com/photos/cashew-nuts-FG29J5efMYQ
