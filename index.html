@@ -144,7 +144,7 @@ section{position:relative}
 .sec-head .display{font-size:clamp(30px,5vw,52px);margin:16px 0 20px}
 
 /* ---- photos ---- */
-.photos{padding-top:0}
+.photos{padding-top:0;scroll-margin-top:120px}
 .shots{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
 .shots .tile{min-width:0;min-height:0}
 .s-whole{grid-column:1/9;grid-row:1/3;aspect-ratio:3/2}.s-spiced,.s-close{grid-column:9/13}.s-golden,.s-dark,.s-pale{grid-column:span 4;aspect-ratio:3/2}
@@ -334,6 +334,8 @@ footer{border-top:1px solid var(--rule);background:var(--ground);padding:clamp(3
 .foot .muncline{letter-spacing:.2em}
 .foot small{grid-column:1/-1;text-align:center;font-family:var(--mono);font-size:12px;color:var(--muted)}
 .foot small i{display:inline-block;width:3px;height:3px;border-radius:50%;background:var(--gold);vertical-align:middle;margin:0 10px}
+.staff{color:var(--gold);display:inline-flex;align-items:center;min-height:34px;padding:0 14px;margin:-11px 0 -11px 2px;border:1px solid var(--rule-strong);border-radius:3px;white-space:nowrap;transition:background .25s,color .25s}
+.staff:hover{background:var(--gold);color:var(--ground)}
 footer a:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
 
 /* ---- animations ---- */
@@ -437,6 +439,7 @@ footer a:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
   .social a{position:relative}.social a::before{content:"";position:absolute;inset:-3px}
   .foot .social{gap:8px}.foot .social a{width:40px;height:40px}
   .foot .muncline{display:block;text-align:center;letter-spacing:.1em;font-size:12px}
+  .foot small i:last-of-type{display:none}.staff{display:flex;width:max-content;min-height:40px;margin:16px auto 0}
   .place strong{font-size:14vw}
   .place+.place{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:40px}
   .cta .btn{flex:1 1 0;justify-content:center;padding:16px 10px;font-size:12px;letter-spacing:.08em;white-space:nowrap}
@@ -498,7 +501,7 @@ footer a:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
     <div class="wrap">
       <h1><span><i>Purely</i></span> <span><i>Sri Lankan</i></span> <span class="outline"><i>Perfectly</i></span> <span class="outline"><i>cashew</i></span></h1>
       <div class="hero-actions">
-        <a class="btn btn-solid" href="#lines">See our cashews</a>
+        <a class="btn btn-solid" href="#photos">See our cashews</a>
         <a class="btn btn-ghost" href="#contact">Order now</a>
       </div>
     </div>
@@ -647,7 +650,7 @@ footer a:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
         <a href="https://youtube.com/@DasuNuts" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 8.2a2.6 2.6 0 0 0-1.8-1.8C18.6 6 12 6 12 6s-6.6 0-8.2.4A2.6 2.6 0 0 0 2 8.2 27 27 0 0 0 1.7 12 27 27 0 0 0 2 15.8a2.6 2.6 0 0 0 1.8 1.8C5.4 18 12 18 12 18s6.6 0 8.2-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22.3 12 27 27 0 0 0 22 8.2zM10 15V9l5 3z"/></svg></a>
         <a href="https://instagram.com/dasunuts" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a>
       </div>
-    <small>© 2027 Dasun Enterprises <i></i> Reg. No. WU 18857</small>
+    <small>© 2027 Dasun Enterprises <i></i> Reg. No. WU 18857 <i></i> <a class="staff" href="https://dasunuts.com/admin/" rel="nofollow">Staff login</a></small>
   </div>
 </footer>
 
