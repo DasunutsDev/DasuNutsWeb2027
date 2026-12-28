@@ -101,10 +101,8 @@ header a:focus-visible,.burger:focus-visible,.hero a:focus-visible{outline:2px s
 
 /* ---- hero ---- */
 .hero{position:relative}
-.hero-pin{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;background:radial-gradient(60% 80% at 76% 52%,#241d18,var(--ground) 75%)}
+.hero-pin{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;background:linear-gradient(transparent 68%,var(--ground)),radial-gradient(60% 80% at 76% 52%,#241d18,var(--ground) 75%)}
 /* the script adds .draw: the first screen holds still while the logo is drawn */
-.hero.draw{height:190svh}
-.hero.draw .hero-pin{position:sticky;top:0;height:100svh}
 .hero-logo{position:absolute;right:max(2.5vw,calc((100vw - var(--maxw))/2 - 50px));top:calc(50% + 30px);width:min(76svh,42vw);opacity:.8;aspect-ratio:1;transform:translateY(-50%);pointer-events:none;overflow:visible}
 .hero-logo .fill{fill:url(#foilFill)}
 .hero-logo .ghost,.hero-logo .lines{fill:none;stroke-linejoin:round;stroke-linecap:round}
@@ -388,8 +386,7 @@ footer a:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
   .linegrid{grid-template-columns:1fr}
   .origin .wrap{grid-template-columns:1fr}
   .rangegrid{grid-template-columns:1fr 1fr}
-  .hero.draw{height:140svh}
-  .hero-pin{align-items:flex-end;background:radial-gradient(90% 50% at 50% 30%,#241d18,var(--ground) 80%)}
+  .hero-pin{align-items:flex-end;background:linear-gradient(transparent 68%,var(--ground)),radial-gradient(90% 50% at 50% 30%,#241d18,var(--ground) 80%)}
   .hero-logo{top:86px;right:50%;transform:translateX(50%);width:min(80vw,calc(86svh - 4*clamp(46px,min(13.4vw,7.6svh),104px) - 185px))}
   .hero h1{font-size:clamp(46px,min(13.4vw,7.6svh),104px)}
   .hero .wrap{padding-bottom:clamp(40px,7svh,80px)}
@@ -603,22 +600,22 @@ footer a:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
 </footer>
 
 <script>
-// hero logo: starts drawing on load, scrolling finishes the lines and fills it in
+// hero logo: draws itself on load, and the first bit of scrolling fills it with gold. The page is never held in place.
 (()=>{
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const hero=document.getElementById('hero'),svg=document.getElementById('heroLogo');
   const lines=[...svg.querySelectorAll('.lines path')],fill=svg.querySelector('.fill');
   const clamp=v=>Math.min(1,Math.max(0,v)),ease=v=>1-Math.pow(1-v,2);
   hero.classList.add('draw');
-  const START=.27,t0=performance.now();let cur=0,busy=false;
+  const START=.84,t0=performance.now();let cur=0,busy=false;
   const paint=p=>{
     const n=lines.length-1;
     lines.forEach((l,i)=>{const k=ease(clamp((p-.54*i/n)/.3));l.style.strokeDashoffset=1.02*(1-k)});
-    fill.style.opacity=clamp((p-.8)/.2);
+    fill.style.opacity=clamp((p-.84)/.16);
   };
   const tick=now=>{
-    const run=hero.offsetHeight-innerHeight,scr=clamp(scrollY/(run*.86));
-    const intro=START*clamp((now-t0-250)/2200),goal=intro+(1-START)*scr;
+    const scr=clamp(scrollY/(innerHeight*.22));
+    const intro=START*clamp((now-t0-250)/2600),goal=intro+(1-START)*scr;
     cur+=(goal-cur)*.14;if(Math.abs(goal-cur)<.0006)cur=goal;
     paint(clamp(cur));
     if(cur!==goal||intro<START)requestAnimationFrame(tick);else busy=false;
