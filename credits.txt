@@ -1,0 +1,13 @@
+DasuNuts website: art credits
+
+Badge icons adapted from game-icons.net, CC BY 3.0
+https://game-icons.net
+https://creativecommons.org/licenses/by/3.0/
+- Leaves and flames: Lorc
+- Garlic and chilli: Delapouite
+Changes: recoloured, combined and trimmed to fit the DasuNuts badge ring.
+
+Badge smoke adapted from Noto Emoji by Google, Apache License 2.0
+https://github.com/googlefonts/noto-emoji
+https://www.apache.org/licenses/LICENSE-2.0
+Changes: smoke only, recoloured.
